@@ -1,32 +1,55 @@
 {
   "name": "@conducolabs/bfl-cli",
-  "version": "1.0.8",
-  "description": "A command line tool to interact with the Black Forest Labs API.",
-  "main": "dist/index.js",
-  "repository": "https://github.com/conducolabs/bfl-cli.git",
-  "author": "Johannes Terhürne <johannes@condu.co>",
+  "version": "2.0.0",
+  "description": "Command line tool for the Black Forest Labs (FLUX) API: generate and edit images and videos, check tasks, credits and finetunes.",
+  "keywords": [
+    "black-forest-labs",
+    "bfl",
+    "flux",
+    "cli",
+    "image-generation",
+    "video-generation"
+  ],
   "license": "MIT",
-  "dependencies": {
-    "@conducolabs/bfl-js": "^1.0.4",
-    "archiver": "^7.0.1",
-    "axios": "^1.7.9",
-    "chalk": "4.1.2",
-    "cli-progress": "^3.12.0",
-    "commander": "^13.0.0",
-    "inquirer": "^12.3.2",
-    "stream-buffers": "^3.0.3"
+  "author": "Johannes Terhürne <johannes@condu.co>",
+  "homepage": "https://github.com/conducolabs/bfl-cli#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/conducolabs/bfl-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/conducolabs/bfl-cli/issues"
+  },
+  "type": "module",
+  "bin": {
+    "bfl-cli": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
   },
   "scripts": {
-    "build": "tsc"
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
-  "bin": {
-    "@conducolabs/bfl-cli": "./dist/index.js"
+  "dependencies": {
+    "@conducolabs/bfl-js": "^2.0.0",
+    "commander": "^14.0.0"
   },
   "devDependencies": {
-    "@types/archiver": "^6.0.3",
-    "@types/cli-progress": "^3.11.6",
-    "@types/node": "^22.10.7",
-    "@types/stream-buffers": "^3.0.7",
-    "typescript": "^5.7.3"
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^5.1.2",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   }
 }
