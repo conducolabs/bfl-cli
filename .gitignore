@@ -128,3 +128,6 @@ out
 .yarn/install-state.gz
 .pnp.*
 .DS_Store
+
+# Build output
+dist/
